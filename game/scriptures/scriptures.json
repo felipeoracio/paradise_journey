@@ -1,0 +1,16 @@
+{
+  "$comment": "Scripture library. Verse wording lives in /game/data/i18n/<locale>.json under scripture.<ID>.text so it can be reviewed and corrected without touching code. `reviewStatus: draft` = wording still pending review (see docs/CONTENT_REVIEW.md).",
+  "translationNote": "en = World English Bible (public domain). es = Reina-Valera 1909 (public domain). Both are placeholders that a content reviewer may replace.",
+  "scriptures": [
+    { "id": "SCR_001", "book": "first_corinthians", "chapter": 15, "verse": "33", "topics": ["association", "influence"], "methods": ["bad_associations", "peer_pressure", "conformity"], "qualities": ["wisdom", "courage"], "source": "bible_reading", "reviewStatus": "draft" },
+    { "id": "SCR_002", "book": "proverbs", "chapter": 14, "verse": "15", "topics": ["discernment", "information"], "methods": ["deception", "half_truths", "misinformation"], "qualities": ["wisdom"], "source": "study", "reviewStatus": "draft" },
+    { "id": "SCR_003", "book": "philippians", "chapter": 4, "verse": "13", "topics": ["strength", "endurance"], "methods": ["discouragement", "fear", "doubt"], "qualities": ["faith", "endurance"], "source": "meeting", "reviewStatus": "draft" },
+    { "id": "SCR_004", "book": "psalms", "chapter": 34, "verse": "18", "topics": ["comfort", "sorrow"], "methods": ["discouragement", "guilt", "shame"], "qualities": ["faith"], "source": "conversation", "reviewStatus": "draft" },
+    { "id": "SCR_005", "book": "james", "chapter": 4, "verse": "7", "topics": ["resistance", "opposition"], "methods": ["temptation", "deception", "fear", "compromise"], "qualities": ["faith", "self_control", "courage"], "source": "story", "reviewStatus": "draft" },
+    { "id": "SCR_006", "book": "proverbs", "chapter": 18, "verse": "1", "topics": ["isolation", "counsel"], "methods": ["isolation", "independent_spirit"], "qualities": ["love", "humility"], "source": "helping", "reviewStatus": "draft" },
+    { "id": "SCR_007", "book": "second_corinthians", "chapter": 11, "verse": "14", "topics": ["deception", "appearance"], "methods": ["deception", "counterfeit_light", "false_teaching"], "qualities": ["wisdom"], "source": "exploration", "reviewStatus": "draft" },
+    { "id": "SCR_008", "book": "galatians", "chapter": 6, "verse": "9", "topics": ["endurance", "perseverance"], "methods": ["discouragement", "spiritual_apathy", "emotional_exhaustion"], "qualities": ["endurance", "faith"], "source": "meeting", "reviewStatus": "draft" },
+    { "id": "SCR_009", "book": "proverbs", "chapter": 27, "verse": "17", "topics": ["friendship", "association"], "methods": ["isolation", "bad_associations", "discouragement"], "qualities": ["love", "wisdom"], "source": "conversation", "reviewStatus": "draft" },
+    { "id": "SCR_010", "book": "ephesians", "chapter": 6, "verse": "11", "topics": ["protection", "methods"], "methods": ["deception", "compromise", "spiritual_apathy", "doubt"], "qualities": ["faith", "wisdom", "courage"], "source": "study", "reviewStatus": "draft" }
+  ]
+}

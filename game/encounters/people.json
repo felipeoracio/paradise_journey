@@ -1,0 +1,130 @@
+{
+  "encounters": [
+    {
+      "id": "ENC_SARA",
+      "titleKey": "enc.sara.title",
+      "location": "park",
+      "chapter": "chapter_1",
+      "trigger": "interact",
+      "priority": 10,
+      "repeatable": true,
+      "entry": "greet",
+      "nodes": [
+        { "id": "greet", "speaker": "sara", "portrait": "sara", "text": "enc.sara.greet", "next": "ask" },
+        {
+          "id": "ask", "speaker": "sara", "portrait": "sara", "text": "enc.sara.ask",
+          "variants": [
+            { "when": { "flags": { "went_with_group": true } }, "text": "enc.sara.ask_worried" },
+            { "when": { "flags": { "gave_in_to_discouragement": true } }, "text": "enc.sara.ask_low" }
+          ],
+          "choices": [
+            { "id": "open_up", "text": "enc.sara.c.open_up",
+              "requires": { "not": { "flags": { "talked_to_sara": true } } },
+              "effects": { "relationships": { "sara": 8 }, "spiritualStrength": 6, "qualities": { "humility": 2 }, "vulnerabilities": { "isolation": -15, "discouragement": -10 }, "flags": { "talked_to_sara": true, "chain_broken_by_friend": true }, "breakChain": "CHAIN_DRIFT", "unlockScriptures": ["SCR_009"] },
+              "next": "open_out" },
+            { "id": "brush_off", "text": "enc.sara.c.brush_off",
+              "effects": { "relationships": { "sara": -3 }, "vulnerabilities": { "isolation": 10 }, "hidden": ["vulnerabilities"] },
+              "next": "brush_out" },
+            { "id": "invite", "text": "enc.sara.c.invite",
+              "requiresVisible": { "relationships": { "sara": { "min": 20 } } },
+              "lockedHint": "enc.sara.locked.invite",
+              "effects": { "relationships": { "sara": 5 }, "addCompanion": "sara", "qualities": { "love": 3 }, "flags": { "sara_companion": true }, "achievements": ["ach_not_alone"] },
+              "next": "invite_out" }
+          ]
+        },
+        { "id": "open_out", "speaker": "sara", "portrait": "sara", "text": "enc.sara.open_out", "next": "close" },
+        { "id": "brush_out", "speaker": "sara", "portrait": "sara", "text": "enc.sara.brush_out", "next": "close" },
+        { "id": "invite_out", "speaker": "sara", "portrait": "sara", "text": "enc.sara.invite_out", "next": "close" },
+        { "id": "close", "speaker": "narrator", "text": "enc.sara.close", "end": true }
+      ]
+    },
+
+    {
+      "id": "ENC_ELIAS",
+      "titleKey": "enc.elias.title",
+      "location": "hall",
+      "chapter": "chapter_1",
+      "trigger": "interact",
+      "priority": 10,
+      "repeatable": true,
+      "entry": "greet",
+      "nodes": [
+        { "id": "greet", "speaker": "elias", "portrait": "elias", "text": "enc.elias.greet", "next": "teach" },
+        { "id": "teach", "speaker": "elias", "portrait": "elias", "text": "enc.elias.teach", "next": "question" },
+        {
+          "id": "question", "speaker": "elias", "portrait": "elias", "text": "enc.elias.question",
+          "choices": [
+            { "id": "learn", "text": "enc.elias.c.learn",
+              "requires": { "not": { "flags": { "learned_discernment": true } } },
+              "effects": { "qualities": { "wisdom": 5, "humility": 2 }, "relationships": { "elias": 8 }, "unlockScriptures": ["SCR_007", "SCR_002"], "discoverMethods": ["deception"], "vulnerabilities": { "deception": -12 }, "flags": { "learned_discernment": true } },
+              "next": "learn_out" },
+            { "id": "already_know", "text": "enc.elias.c.already_know",
+              "effects": { "qualities": { "humility": -3 }, "vulnerabilities": { "pride": 10, "deception": 5 }, "hidden": ["vulnerabilities"] },
+              "next": "proud_out" },
+            { "id": "walk_with", "text": "enc.elias.c.walk_with",
+              "requiresVisible": { "relationships": { "elias": { "min": 18 } } },
+              "lockedHint": "enc.elias.locked.walk",
+              "effects": { "addCompanion": "elias", "relationships": { "elias": 5 }, "qualities": { "wisdom": 2 } },
+              "next": "walk_out" }
+          ]
+        },
+        { "id": "learn_out", "speaker": "elias", "portrait": "elias", "text": "enc.elias.learn_out", "next": "close" },
+        { "id": "proud_out", "speaker": "elias", "portrait": "elias", "text": "enc.elias.proud_out", "next": "close" },
+        { "id": "walk_out", "speaker": "elias", "portrait": "elias", "text": "enc.elias.walk_out", "next": "close" },
+        { "id": "close", "speaker": "narrator", "text": "enc.elias.close", "end": true }
+      ]
+    },
+
+    {
+      "id": "ENC_REYES",
+      "titleKey": "enc.reyes.title",
+      "location": "park",
+      "chapter": "chapter_1",
+      "trigger": "interact",
+      "entry": "start",
+      "nodes": [
+        { "id": "start", "speaker": "mrs_reyes", "portrait": "reyes", "text": "enc.reyes.start", "next": "ask" },
+        {
+          "id": "ask", "speaker": "narrator", "text": "enc.reyes.ask",
+          "choices": [
+            { "id": "help", "text": "enc.reyes.c.help",
+              "effects": { "qualities": { "love": 5, "humility": 3 }, "spiritualStrength": 5, "relationships": { "mrs_reyes": 12 }, "vulnerabilities": { "isolation": -10, "self_pity": -8 }, "flags": { "helped_friend": true, "helped_someone": true }, "unlockScriptures": ["SCR_006"], "completeActivity": "helping_someone", "advanceTime": 1 },
+              "next": "help_out" },
+            { "id": "excuse", "text": "enc.reyes.c.excuse",
+              "effects": { "vulnerabilities": { "spiritual_apathy": 8 }, "hidden": ["vulnerabilities"] },
+              "next": "excuse_out" }
+          ]
+        },
+        { "id": "help_out", "speaker": "mrs_reyes", "portrait": "reyes", "text": "enc.reyes.help_out", "end": true },
+        { "id": "excuse_out", "speaker": "mrs_reyes", "portrait": "reyes", "text": "enc.reyes.excuse_out", "end": true }
+      ]
+    },
+
+    {
+      "id": "ENC_DANIEL_LATER",
+      "titleKey": "enc.daniel_later.title",
+      "location": "street",
+      "chapter": "chapter_1",
+      "trigger": "interact",
+      "priority": 20,
+      "requires": { "flags": { "suggested_alternative": true }, "encountersCompleted": ["ENC_RESULT"] },
+      "entry": "start",
+      "nodes": [
+        { "id": "start", "speaker": "daniel", "portrait": "daniel", "text": "enc.daniel_later.start", "next": "ask" },
+        {
+          "id": "ask", "speaker": "daniel", "portrait": "daniel", "text": "enc.daniel_later.ask",
+          "choices": [
+            { "id": "invite_hall", "text": "enc.daniel_later.c.invite",
+              "effects": { "qualities": { "courage": 4, "love": 3, "faith": 2 }, "relationships": { "daniel": 10 }, "flags": { "shared_faith": true, "helped_friend": true }, "spiritualStrength": 5 },
+              "next": "invite_out" },
+            { "id": "listen", "text": "enc.daniel_later.c.listen",
+              "effects": { "qualities": { "love": 3, "humility": 2 }, "relationships": { "daniel": 6 } },
+              "next": "listen_out" }
+          ]
+        },
+        { "id": "invite_out", "speaker": "daniel", "portrait": "daniel", "text": "enc.daniel_later.invite_out", "end": true },
+        { "id": "listen_out", "speaker": "daniel", "portrait": "daniel", "text": "enc.daniel_later.listen_out", "end": true }
+      ]
+    }
+  ]
+}

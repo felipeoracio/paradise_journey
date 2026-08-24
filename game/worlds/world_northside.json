@@ -1,0 +1,56 @@
+{
+  "id": "northside",
+  "nameKey": "world.northside.name",
+  "locations": [
+    {
+      "id": "home", "nameKey": "location.home.name", "width": 900, "palette": "home", "spawnX": 160,
+      "interactables": [
+        { "id": "bible_shelf", "type": "activity", "labelKey": "object.bible.label", "verb": "verb.read", "x": 300, "activity": "bible_reading", "sprite": "shelf" },
+        { "id": "prayer_corner", "type": "activity", "labelKey": "object.prayer_corner.label", "verb": "verb.pray", "x": 480, "activity": "prayer", "sprite": "window" },
+        { "id": "family_table", "type": "activity", "labelKey": "object.family_table.label", "verb": "verb.join", "x": 640, "activity": "family_worship", "sprite": "table" },
+        { "id": "morning_start", "type": "story", "labelKey": "object.day_ahead.label", "verb": "verb.begin", "x": 170, "encounter": "ENC_MORNING", "sprite": "none" },
+        { "id": "door_street", "type": "door", "labelKey": "location.street.name", "verb": "verb.enter", "x": 830, "target": "street", "sprite": "door" }
+      ]
+    },
+    {
+      "id": "street", "nameKey": "location.street.name", "width": 1400, "palette": "street", "spawnX": 120,
+      "interactables": [
+        { "id": "door_home", "type": "door", "labelKey": "location.home.name", "verb": "verb.enter", "x": 80, "target": "home", "sprite": "door" },
+        { "id": "news_screen", "type": "object", "labelKey": "object.news_screen.label", "verb": "verb.look", "x": 900, "encounter": "ENC_CLAIM", "sprite": "screen" },
+        { "id": "notice_board", "type": "sign", "labelKey": "object.notice_board.label", "verb": "verb.read", "x": 1030, "text": "object.notice_board.text", "sprite": "sign" },
+        { "id": "door_park", "type": "door", "labelKey": "location.park.name", "verb": "verb.enter", "x": 1330, "target": "park", "sprite": "door" },
+        { "id": "door_school", "type": "door", "labelKey": "location.school.name", "verb": "verb.enter", "x": 1180, "target": "school", "sprite": "door" }
+      ]
+    },
+    {
+      "id": "school", "nameKey": "location.school.name", "width": 1000, "palette": "school", "spawnX": 120,
+      "interactables": [
+        { "id": "door_street_s", "type": "door", "labelKey": "location.street.name", "verb": "verb.leave", "x": 70, "target": "street", "sprite": "door" },
+        { "id": "results_board", "type": "story", "labelKey": "object.results_board.label", "verb": "verb.look", "x": 560, "encounter": "ENC_RESULT", "sprite": "board" },
+        { "id": "corridor_group", "type": "story", "labelKey": "object.corridor_group.label", "verb": "verb.approach", "x": 820, "encounter": "ENC_RIDICULE", "sprite": "group" }
+      ]
+    },
+    {
+      "id": "park", "nameKey": "location.park.name", "width": 1300, "palette": "park", "spawnX": 120,
+      "interactables": [
+        { "id": "door_street_p", "type": "door", "labelKey": "location.street.name", "verb": "verb.leave", "x": 70, "target": "street", "sprite": "door" },
+        { "id": "old_tree", "type": "hidden", "labelKey": "object.old_tree.label", "verb": "verb.search", "x": 700, "once": true, "sprite": "tree",
+          "text": "object.old_tree.text",
+          "effects": { "unlockScriptures": ["SCR_007"], "qualities": { "wisdom": 2 } } },
+        { "id": "quiet_bench", "type": "activity", "labelKey": "object.quiet_bench.label", "verb": "verb.pray", "x": 560, "activity": "prayer", "sprite": "bench" },
+        { "id": "door_hall", "type": "door", "labelKey": "location.hall.name", "verb": "verb.enter", "x": 1230, "target": "hall", "sprite": "door" }
+      ]
+    },
+    {
+      "id": "hall", "nameKey": "location.hall.name", "width": 900, "palette": "hall", "spawnX": 120,
+      "interactables": [
+        { "id": "door_park_h", "type": "door", "labelKey": "location.park.name", "verb": "verb.leave", "x": 70, "target": "park", "sprite": "door" },
+        { "id": "meeting_seats", "type": "activity", "labelKey": "object.meeting_seats.label", "verb": "verb.join", "x": 560, "activity": "christian_association", "sprite": "seats" },
+        { "id": "ministry_desk", "type": "activity", "labelKey": "object.ministry_desk.label", "verb": "verb.join", "x": 720, "activity": "ministry", "sprite": "desk" },
+        { "id": "wall_text", "type": "scripture", "labelKey": "object.wall_text.label", "verb": "verb.read", "x": 250, "once": true, "sprite": "sign",
+          "text": "object.wall_text.text",
+          "effects": { "unlockScriptures": ["SCR_010"], "qualities": { "faith": 2 } } }
+      ]
+    }
+  ]
+}

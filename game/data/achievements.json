@@ -1,0 +1,14 @@
+{
+  "$comment": "Achievements reward recognition, endurance and helping others — never spiritually questionable choices.",
+  "achievements": [
+    { "id": "ach_first_method", "titleKey": "achievement.first_method.title", "descriptionKey": "achievement.first_method.desc", "condition": { "stat": "methodsDiscovered", "min": 1 } },
+    { "id": "ach_identifier", "titleKey": "achievement.identifier.title", "descriptionKey": "achievement.identifier.desc", "condition": { "stat": "methodsIdentified", "min": 3 } },
+    { "id": "ach_chain_breaker", "titleKey": "achievement.chain_breaker.title", "descriptionKey": "achievement.chain_breaker.desc", "condition": { "stat": "chainsBroken", "min": 1 } },
+    { "id": "ach_student", "titleKey": "achievement.student.title", "descriptionKey": "achievement.student.desc", "condition": { "stat": "scripturesUnlocked", "min": 5 } },
+    { "id": "ach_encourager", "titleKey": "achievement.encourager.title", "descriptionKey": "achievement.encourager.desc", "condition": { "stat": "peopleHelped", "min": 2 } },
+    { "id": "ach_not_alone", "titleKey": "achievement.not_alone.title", "descriptionKey": "achievement.not_alone.desc", "condition": { "companion": "sara" } },
+    { "id": "ach_first_chapter", "titleKey": "achievement.first_chapter.title", "descriptionKey": "achievement.first_chapter.desc", "condition": { "flags": { "chapter_1_done": true } } },
+    { "id": "ach_steady", "titleKey": "achievement.steady.title", "descriptionKey": "achievement.steady.desc", "condition": { "flags": { "chapter_1_done": true }, "spiritualStrength": { "min": 70 } } },
+    { "id": "ach_all_methods", "titleKey": "achievement.all_methods.title", "descriptionKey": "achievement.all_methods.desc", "condition": { "stat": "methodsDiscovered", "min": 69 }, "hidden": true }
+  ]
+}

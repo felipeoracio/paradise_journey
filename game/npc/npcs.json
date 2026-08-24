@@ -1,0 +1,35 @@
+{
+  "$comment": "Important NPCs of the vertical slice. Nobody here is 'the enemy' — Daniel is a friend under influence, and Mrs. Reyes is simply a neighbor who needs help.",
+  "npcs": [
+    {
+      "id": "daniel", "nameKey": "npc.daniel.name", "type": "classmate", "portrait": "daniel",
+      "location": "street", "x": 620, "startingRelationship": 20, "startingTrust": 15,
+      "idleText": "npc.daniel.idle"
+    },
+    {
+      "id": "sara", "nameKey": "npc.sara.name", "type": "christian_friend", "portrait": "sara",
+      "location": "park", "x": 420, "startingRelationship": 12, "startingTrust": 10,
+      "companion": {
+        "specialty": "encourager",
+        "reduces": { "discouragement": 15, "isolation": 20 },
+        "qualityBonus": { "faith": 5, "courage": 3 }
+      },
+      "idleText": "npc.sara.idle"
+    },
+    {
+      "id": "elias", "nameKey": "npc.elias.name", "type": "mentor", "portrait": "elias",
+      "location": "hall", "x": 380, "startingRelationship": 12, "startingTrust": 12,
+      "companion": {
+        "specialty": "discernment",
+        "reduces": { "deception": 20, "doubt": 10 },
+        "qualityBonus": { "wisdom": 5 }
+      },
+      "idleText": "npc.elias.idle"
+    },
+    {
+      "id": "mrs_reyes", "nameKey": "npc.mrs_reyes.name", "type": "needs_help", "portrait": "reyes",
+      "location": "park", "x": 900, "startingRelationship": 0, "startingTrust": 0,
+      "idleText": "npc.mrs_reyes.idle"
+    }
+  ]
+}

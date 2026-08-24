@@ -1,0 +1,36 @@
+{
+  "$comment": "Chapter manager data. Future chapters are listed with available:false — adding one is data-only.",
+  "chapters": [
+    {
+      "id": "prologue", "order": 0, "titleKey": "chapter.prologue.title", "subtitleKey": "chapter.prologue.subtitle",
+      "world": "northside", "startLocation": "home", "available": true, "next": "chapter_1",
+      "objectives": [
+        { "id": "obj_begin_day", "textKey": "objective.begin_day", "completedWhen": { "encountersCompleted": ["ENC_MORNING"] } }
+      ],
+      "completeWhen": { "encountersCompleted": ["ENC_MORNING"] },
+      "onComplete": { "flags": { "prologue_done": true } }
+    },
+    {
+      "id": "chapter_1", "order": 1, "titleKey": "chapter.chapter_1.title", "subtitleKey": "chapter.chapter_1.subtitle",
+      "world": "northside", "startLocation": "street", "available": true, "next": "chapter_2",
+      "objectives": [
+        { "id": "obj_daniel", "textKey": "objective.meet_daniel", "completedWhen": { "encountersCompleted": ["ENC_INVITATION"] } },
+        { "id": "obj_claim", "textKey": "objective.check_claim", "completedWhen": { "encountersCompleted": ["ENC_CLAIM"] } },
+        { "id": "obj_result", "textKey": "objective.face_result", "completedWhen": { "encountersCompleted": ["ENC_RESULT"] } },
+        { "id": "obj_resource", "textKey": "objective.use_resource", "completedWhen": { "any": [ { "flags": { "prayed_today": true } }, { "flags": { "attended_meeting": true } }, { "flags": { "talked_to_sara": true } } ] } },
+        { "id": "obj_boss", "textKey": "objective.face_accuser", "completedWhen": { "encountersCompleted": ["BOSS_ACCUSER"] } }
+      ],
+      "completeWhen": { "encountersCompleted": ["BOSS_ACCUSER"] },
+      "onComplete": { "flags": { "chapter_1_done": true }, "achievements": ["ach_first_chapter"] }
+    },
+    { "id": "chapter_2", "order": 2, "titleKey": "chapter.chapter_2.title", "subtitleKey": "chapter.chapter_2.subtitle", "world": "northside", "startLocation": "street", "available": false, "next": "chapter_3", "objectives": [], "completeWhen": { "flags": { "chapter_2_done": true } } },
+    { "id": "chapter_3", "order": 3, "titleKey": "chapter.chapter_3.title", "subtitleKey": "chapter.chapter_3.subtitle", "world": "northside", "startLocation": "street", "available": false, "next": "chapter_4", "objectives": [], "completeWhen": { "flags": { "chapter_3_done": true } } },
+    { "id": "chapter_4", "order": 4, "titleKey": "chapter.chapter_4.title", "subtitleKey": "chapter.chapter_4.subtitle", "world": "northside", "startLocation": "street", "available": false, "next": "chapter_5", "objectives": [], "completeWhen": { "flags": { "chapter_4_done": true } } },
+    { "id": "chapter_5", "order": 5, "titleKey": "chapter.chapter_5.title", "subtitleKey": "chapter.chapter_5.subtitle", "world": "northside", "startLocation": "street", "available": false, "next": "chapter_6", "objectives": [], "completeWhen": { "flags": { "chapter_5_done": true } } },
+    { "id": "chapter_6", "order": 6, "titleKey": "chapter.chapter_6.title", "subtitleKey": "chapter.chapter_6.subtitle", "world": "northside", "startLocation": "street", "available": false, "next": "chapter_7", "objectives": [], "completeWhen": { "flags": { "chapter_6_done": true } } },
+    { "id": "chapter_7", "order": 7, "titleKey": "chapter.chapter_7.title", "subtitleKey": "chapter.chapter_7.subtitle", "world": "northside", "startLocation": "street", "available": false, "next": "chapter_8", "objectives": [], "completeWhen": { "flags": { "chapter_7_done": true } } },
+    { "id": "chapter_8", "order": 8, "titleKey": "chapter.chapter_8.title", "subtitleKey": "chapter.chapter_8.subtitle", "world": "northside", "startLocation": "street", "available": false, "next": "final_chapter", "objectives": [], "completeWhen": { "flags": { "chapter_8_done": true } } },
+    { "id": "final_chapter", "order": 9, "titleKey": "chapter.final_chapter.title", "subtitleKey": "chapter.final_chapter.subtitle", "world": "northside", "startLocation": "street", "available": false, "next": "paradise", "objectives": [], "completeWhen": { "flags": { "final_done": true } } },
+    { "id": "paradise", "order": 10, "titleKey": "chapter.paradise.title", "subtitleKey": "chapter.paradise.subtitle", "world": "northside", "startLocation": "park", "available": false, "objectives": [], "completeWhen": { "flags": { "paradise_done": true } } }
+  ]
+}

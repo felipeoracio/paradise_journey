@@ -1,0 +1,29 @@
+{
+  "encounters": [
+    {
+      "id": "ENC_MORNING",
+      "titleKey": "enc.morning.title",
+      "location": "home",
+      "chapter": "prologue",
+      "trigger": "interact",
+      "entry": "wake",
+      "onComplete": { "advanceTime": 0 },
+      "nodes": [
+        { "id": "wake", "speaker": "narrator", "text": "enc.morning.wake", "next": "thought" },
+        { "id": "thought", "speaker": "inner_voice", "text": "enc.morning.thought", "next": "choose" },
+        {
+          "id": "choose", "speaker": "narrator", "text": "enc.morning.choose",
+          "choices": [
+            { "id": "read", "text": "enc.morning.c.read", "effects": { "qualities": { "wisdom": 3, "faith": 2 }, "spiritualStrength": 4, "unlockScriptures": ["SCR_005"], "flags": { "studied_scripture": true }, "vulnerabilities": { "deception": -5 } }, "next": "read_out" },
+            { "id": "pray", "text": "enc.morning.c.pray", "effects": { "qualities": { "faith": 3 }, "spiritualStrength": 6, "flags": { "prayed_today": true }, "vulnerabilities": { "discouragement": -5 } }, "next": "pray_out" },
+            { "id": "rush", "text": "enc.morning.c.rush", "effects": { "vulnerabilities": { "spiritual_apathy": 8, "too_busy": 6 }, "flags": { "rushed_out": true }, "hidden": ["vulnerabilities"] }, "next": "rush_out" }
+          ]
+        },
+        { "id": "read_out", "speaker": "narrator", "text": "enc.morning.read_out", "next": "leave" },
+        { "id": "pray_out", "speaker": "narrator", "text": "enc.morning.pray_out", "next": "leave" },
+        { "id": "rush_out", "speaker": "narrator", "text": "enc.morning.rush_out", "next": "leave" },
+        { "id": "leave", "speaker": "narrator", "text": "enc.morning.leave", "end": true }
+      ]
+    }
+  ]
+}

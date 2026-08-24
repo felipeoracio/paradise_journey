@@ -1,0 +1,21 @@
+{
+  "$comment": "Method chains. One poor decision opens a stage; each stage unlocks its encounter and raises pressure. Any breakCondition ends the chain.",
+  "chains": [
+    {
+      "id": "CHAIN_DRIFT",
+      "titleKey": "chain.drift.title",
+      "descriptionKey": "chain.drift.desc",
+      "escalation": 8,
+      "stages": [
+        { "method": "bad_associations", "encounter": "ENC_GATHERING", "vulnerabilities": { "peer_pressure": 10, "entertainment_excess": 8 }, "spiritualStrength": -5 },
+        { "method": "guilt", "encounter": "ENC_MORNING_AFTER", "vulnerabilities": { "isolation": 12, "discouragement": 8 }, "spiritualStrength": -8 },
+        { "method": "isolation", "encounter": "ENC_ALONE", "vulnerabilities": { "spiritual_apathy": 15, "doubt": 10 }, "spiritualStrength": -10 }
+      ],
+      "breakConditions": [
+        { "flags": { "chain_broken_by_prayer": true } },
+        { "flags": { "chain_broken_by_friend": true } },
+        { "flags": { "attended_meeting": true }, "companion": "sara" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "$comment": "Stage encounters for CHAIN_DRIFT. Each is unlocked by the chain system, not by the world map.",
+  "encounters": [
+    {
+      "id": "ENC_GATHERING",
+      "titleKey": "enc.gathering.title",
+      "location": "street",
+      "chapter": "chapter_1",
+      "primaryMethod": "bad_associations",
+      "secondaryMethods": ["entertainment_excess", "peer_pressure"],
+      "trigger": "story",
+      "requires": { "chain": { "id": "CHAIN_DRIFT", "active": true, "stage": { "min": 0, "max": 0 } } },
+      "entry": "start",
+      "nodes": [
+        { "id": "start", "speaker": "narrator", "text": "enc.gathering.start", "visualTheme": "busy", "next": "pull" },
+        {
+          "id": "pull", "speaker": "inner_voice", "text": "enc.gathering.pull",
+          "choices": [
+            { "id": "stay", "text": "enc.gathering.c.stay", "resistance": -1,
+              "effects": { "vulnerabilities": { "entertainment_excess": 12, "guilt": 10 }, "spiritualStrength": -8, "qualities": { "self_control": -3 }, "advanceChain": "CHAIN_DRIFT", "flags": { "stayed_late": true }, "hidden": ["vulnerabilities"] },
+              "next": "stay_out" },
+            { "id": "leave", "text": "enc.gathering.c.leave", "resistance": 1,
+              "effects": { "qualities": { "self_control": 4, "courage": 3 }, "vulnerabilities": { "bad_associations": -10 }, "breakChain": "CHAIN_DRIFT", "flags": { "left_early": true } },
+              "next": "leave_out" },
+            { "id": "call", "text": "enc.gathering.c.call", "resistance": 1,
+              "requiresVisible": { "relationships": { "sara": { "min": 20 } } },
+              "lockedHint": "enc.gathering.locked.call",
+              "effects": { "qualities": { "humility": 3, "courage": 2 }, "relationships": { "sara": 6 }, "vulnerabilities": { "isolation": -12 }, "breakChain": "CHAIN_DRIFT", "flags": { "chain_broken_by_friend": true, "talked_to_sara": true } },
+              "next": "call_out" }
+          ]
+        },
+        { "id": "stay_out", "speaker": "narrator", "text": "enc.gathering.stay_out", "next": "recognize" },
+        { "id": "leave_out", "speaker": "narrator", "text": "enc.gathering.leave_out", "next": "recognize" },
+        { "id": "call_out", "speaker": "sara", "portrait": "sara", "text": "enc.gathering.call_out", "next": "recognize" },
+        {
+          "id": "recognize", "speaker": "narrator", "text": "enc.recognize.prompt",
+          "choices": [
+            { "id": "id_ent", "text": "method.entertainment_excess.name", "identifyMethod": "entertainment_excess", "next": "close" },
+            { "id": "id_bad", "text": "method.bad_associations.name", "identifyMethod": "bad_associations", "next": "close" },
+            { "id": "id_fear", "text": "method.fear.name", "identifyMethod": "fear", "next": "close" }
+          ]
+        },
+        { "id": "close", "speaker": "narrator", "text": "enc.gathering.close", "end": true }
+      ]
+    },
+
+    {
+      "id": "ENC_MORNING_AFTER",
+      "titleKey": "enc.morning_after.title",
+      "location": "home",
+      "chapter": "chapter_1",
+      "primaryMethod": "guilt",
+      "secondaryMethods": ["discouragement"],
+      "trigger": "story",
+      "requires": { "chain": { "id": "CHAIN_DRIFT", "active": true, "stage": { "min": 1, "max": 1 } } },
+      "entry": "start",
+      "nodes": [
+        { "id": "start", "speaker": "inner_voice", "text": "enc.morning_after.start", "visualTheme": "muted", "next": "accuse" },
+        {
+          "id": "accuse", "speaker": "inner_voice", "text": "enc.morning_after.accuse", "visualTheme": "muted",
+          "choices": [
+            { "id": "hide", "text": "enc.morning_after.c.hide", "resistance": -1,
+              "effects": { "vulnerabilities": { "isolation": 15, "guilt": 10 }, "spiritualStrength": -8, "advanceChain": "CHAIN_DRIFT", "hidden": ["vulnerabilities"] },
+              "next": "hide_out" },
+            { "id": "pray", "text": "enc.morning_after.c.pray", "resistance": 1,
+              "effects": { "qualities": { "faith": 4, "humility": 3 }, "spiritualStrength": 10, "vulnerabilities": { "guilt": -15, "isolation": -10 }, "breakChain": "CHAIN_DRIFT", "flags": { "chain_broken_by_prayer": true, "prayed_today": true } },
+              "next": "pray_out" },
+            { "id": "scripture", "text": "enc.morning_after.c.scripture", "resistance": 1,
+              "useScripture": { "methods": ["guilt", "discouragement"], "topics": ["comfort", "resistance"] },
+              "next": "scripture_out" }
+          ]
+        },
+        { "id": "hide_out", "speaker": "narrator", "text": "enc.morning_after.hide_out", "visualTheme": "muted", "next": "close" },
+        { "id": "pray_out", "speaker": "narrator", "text": "enc.morning_after.pray_out", "next": "close" },
+        {
+          "id": "scripture_out", "speaker": "narrator", "text": "enc.morning_after.scripture_miss",
+          "variants": [ { "when": { "flags": { "scripture_fit": true } }, "text": "enc.morning_after.scripture_out" } ],
+          "effects": { "qualities": { "faith": 3 }, "spiritualStrength": 6, "vulnerabilities": { "guilt": -10 }, "breakChain": "CHAIN_DRIFT" },
+          "next": "close"
+        },
+        { "id": "close", "speaker": "narrator", "text": "enc.morning_after.close", "effects": { "discoverMethods": ["guilt"] }, "end": true }
+      ]
+    },
+
+    {
+      "id": "ENC_ALONE",
+      "titleKey": "enc.alone.title",
+      "location": "park",
+      "chapter": "chapter_1",
+      "primaryMethod": "isolation",
+      "secondaryMethods": ["spiritual_apathy", "doubt"],
+      "trigger": "story",
+      "requires": { "chain": { "id": "CHAIN_DRIFT", "active": true, "stage": { "min": 2 } } },
+      "entry": "start",
+      "nodes": [
+        { "id": "start", "speaker": "narrator", "text": "enc.alone.start", "visualTheme": "empty", "next": "voice" },
+        {
+          "id": "voice", "speaker": "inner_voice", "text": "enc.alone.voice", "visualTheme": "empty",
+          "choices": [
+            { "id": "withdraw", "text": "enc.alone.c.withdraw", "resistance": -1,
+              "effects": { "vulnerabilities": { "spiritual_apathy": 18, "doubt": 12 }, "spiritualStrength": -12, "qualities": { "love": -3 }, "advanceChain": "CHAIN_DRIFT", "hidden": ["vulnerabilities"] },
+              "next": "withdraw_out" },
+            { "id": "reach_out", "text": "enc.alone.c.reach_out", "resistance": 1,
+              "effects": { "qualities": { "courage": 4, "love": 3, "humility": 2 }, "spiritualStrength": 10, "relationships": { "sara": 6 }, "vulnerabilities": { "isolation": -20 }, "breakChain": "CHAIN_DRIFT", "flags": { "chain_broken_by_friend": true, "talked_to_sara": true }, "unlockScriptures": ["SCR_006"] },
+              "next": "reach_out_out" },
+            { "id": "hall", "text": "enc.alone.c.hall", "resistance": 1,
+              "effects": { "qualities": { "faith": 3, "courage": 3 }, "spiritualStrength": 8, "vulnerabilities": { "isolation": -18, "spiritual_apathy": -10 }, "breakChain": "CHAIN_DRIFT", "flags": { "attended_meeting": true } },
+              "next": "hall_out" }
+          ]
+        },
+        { "id": "withdraw_out", "speaker": "narrator", "text": "enc.alone.withdraw_out", "visualTheme": "empty", "next": "recognize" },
+        { "id": "reach_out_out", "speaker": "sara", "portrait": "sara", "text": "enc.alone.reach_out_out", "next": "recognize" },
+        { "id": "hall_out", "speaker": "elias", "portrait": "elias", "text": "enc.alone.hall_out", "next": "recognize" },
+        {
+          "id": "recognize", "speaker": "narrator", "text": "enc.recognize.prompt",
+          "choices": [
+            { "id": "id_iso", "text": "method.isolation.name", "identifyMethod": "isolation", "next": "close" },
+            { "id": "id_ridicule", "text": "method.ridicule.name", "identifyMethod": "ridicule", "next": "close" },
+            { "id": "id_bad", "text": "method.bad_associations.name", "identifyMethod": "bad_associations", "next": "close" }
+          ]
+        },
+        { "id": "close", "speaker": "narrator", "text": "enc.alone.close", "end": true }
+      ]
+    }
+  ]
+}

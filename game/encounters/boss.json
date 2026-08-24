@@ -1,0 +1,142 @@
+{
+  "$comment": "Spiritual boss: a combination of methods attacking in phases through inner dialogue, not a monster with hit points. Victory = recognizing and resisting the strategy.",
+  "encounters": [
+    {
+      "id": "BOSS_ACCUSER",
+      "titleKey": "enc.boss.title",
+      "location": "home",
+      "chapter": "chapter_1",
+      "trigger": "story",
+      "primaryMethod": "discouragement",
+      "secondaryMethods": ["deception", "isolation", "spiritual_apathy"],
+      "requires": { "encountersCompleted": ["ENC_RESULT"] },
+      "entry": "intro",
+      "phases": [
+        { "id": "p1", "method": "deception", "entry": "p1_open", "titleKey": "enc.boss.phase.deception" },
+        { "id": "p2", "method": "discouragement", "entry": "p2_open", "titleKey": "enc.boss.phase.discouragement" },
+        { "id": "p3", "method": "isolation", "entry": "p3_open", "titleKey": "enc.boss.phase.isolation" },
+        { "id": "p4", "method": "spiritual_apathy", "entry": "p4_open", "titleKey": "enc.boss.phase.apathy" }
+      ],
+      "nodes": [
+        { "id": "intro", "speaker": "narrator", "text": "enc.boss.intro", "visualTheme": "muted", "next": "p1_open" },
+
+        { "id": "p1_open", "speaker": "inner_voice", "text": "enc.boss.p1.open", "visualTheme": "distorted", "next": "p1_choose" },
+        {
+          "id": "p1_choose", "speaker": "narrator", "text": "enc.boss.p1.prompt",
+          "choices": [
+            { "id": "p1_accept", "text": "enc.boss.p1.c.accept", "resistance": -1,
+              "effects": { "qualities": { "faith": -3 }, "spiritualStrength": -8, "vulnerabilities": { "doubt": 12 }, "hidden": ["vulnerabilities"] }, "next": "p1_yield" },
+            { "id": "p1_test", "text": "enc.boss.p1.c.test", "resistance": 1,
+              "effects": { "qualities": { "wisdom": 3 }, "spiritualStrength": 4, "vulnerabilities": { "deception": -8 } }, "next": "p1_resist" },
+            { "id": "p1_scripture", "text": "enc.boss.p1.c.scripture", "resistance": 1,
+              "useScripture": { "methods": ["deception", "doubt"], "topics": ["discernment", "protection"] }, "next": "p1_scripture_out" }
+          ]
+        },
+        { "id": "p1_yield", "speaker": "narrator", "text": "enc.boss.p1.yield", "visualTheme": "distorted", "next": "p2_open" },
+        { "id": "p1_resist", "speaker": "narrator", "text": "enc.boss.p1.resist", "next": "p2_open" },
+        { "id": "p1_scripture_out", "speaker": "narrator", "text": "enc.boss.scripture_miss",
+          "variants": [ { "when": { "flags": { "scripture_fit": true } }, "text": "enc.boss.p1.scripture_out" } ],
+          "effects": { "qualities": { "faith": 2, "wisdom": 2 }, "spiritualStrength": 5 }, "next": "p2_open" },
+
+        { "id": "p2_open", "speaker": "inner_voice", "text": "enc.boss.p2.open", "visualTheme": "muted", "next": "p2_choose" },
+        {
+          "id": "p2_choose", "speaker": "narrator", "text": "enc.boss.p2.prompt",
+          "choices": [
+            { "id": "p2_agree", "text": "enc.boss.p2.c.agree", "resistance": -1,
+              "effects": { "qualities": { "faith": -4 }, "spiritualStrength": -10, "vulnerabilities": { "discouragement": 15 }, "hidden": ["vulnerabilities"] }, "next": "p2_yield" },
+            { "id": "p2_remember", "text": "enc.boss.p2.c.remember", "resistance": 1,
+              "effects": { "qualities": { "faith": 3, "endurance": 3 }, "spiritualStrength": 6, "vulnerabilities": { "discouragement": -10 } }, "next": "p2_resist" },
+            { "id": "p2_pray", "text": "enc.boss.p2.c.pray", "resistance": 1,
+              "effects": { "qualities": { "faith": 4 }, "spiritualStrength": 10, "vulnerabilities": { "discouragement": -12, "doubt": -8 }, "flags": { "prayed_today": true } }, "next": "p2_pray_out" }
+          ]
+        },
+        { "id": "p2_yield", "speaker": "narrator", "text": "enc.boss.p2.yield", "visualTheme": "muted", "next": "p3_open" },
+        { "id": "p2_resist", "speaker": "narrator", "text": "enc.boss.p2.resist", "next": "p3_open" },
+        { "id": "p2_pray_out", "speaker": "narrator", "text": "enc.boss.p2.pray_out", "next": "p3_open" },
+
+        { "id": "p3_open", "speaker": "inner_voice", "text": "enc.boss.p3.open", "visualTheme": "empty", "next": "p3_choose" },
+        {
+          "id": "p3_choose", "speaker": "narrator", "text": "enc.boss.p3.prompt",
+          "choices": [
+            { "id": "p3_alone", "text": "enc.boss.p3.c.alone", "resistance": -1,
+              "effects": { "qualities": { "love": -3 }, "spiritualStrength": -10, "vulnerabilities": { "isolation": 15, "spiritual_apathy": 10 }, "hidden": ["vulnerabilities"] }, "next": "p3_yield" },
+            { "id": "p3_call", "text": "enc.boss.p3.c.call", "resistance": 1,
+              "requiresVisible": { "any": [ { "relationships": { "sara": { "min": 20 } } }, { "companion": "sara" }, { "relationships": { "elias": { "min": 20 } } } ] },
+              "lockedHint": "enc.boss.p3.locked.call",
+              "effects": { "qualities": { "love": 3, "courage": 3, "humility": 2 }, "spiritualStrength": 10, "vulnerabilities": { "isolation": -20 }, "flags": { "talked_to_sara": true } }, "next": "p3_resist" },
+            { "id": "p3_name", "text": "enc.boss.p3.c.name", "resistance": 1,
+              "requiresVisible": { "methodsDiscovered": ["isolation"] },
+              "lockedHint": "enc.boss.p3.locked.name",
+              "effects": { "qualities": { "wisdom": 4, "courage": 2 }, "spiritualStrength": 8, "vulnerabilities": { "isolation": -15 } }, "next": "p3_named" }
+          ]
+        },
+        { "id": "p3_yield", "speaker": "narrator", "text": "enc.boss.p3.yield", "visualTheme": "empty", "next": "p4_open" },
+        { "id": "p3_resist", "speaker": "sara", "portrait": "sara", "text": "enc.boss.p3.resist", "next": "p4_open" },
+        { "id": "p3_named", "speaker": "narrator", "text": "enc.boss.p3.named", "next": "p4_open" },
+
+        { "id": "p4_open", "speaker": "inner_voice", "text": "enc.boss.p4.open", "visualTheme": "muted", "next": "p4_choose" },
+        {
+          "id": "p4_choose", "speaker": "narrator", "text": "enc.boss.p4.prompt",
+          "choices": [
+            { "id": "p4_drift", "text": "enc.boss.p4.c.drift", "resistance": -1,
+              "effects": { "qualities": { "faith": -4 }, "spiritualStrength": -10, "vulnerabilities": { "spiritual_apathy": 18 }, "hidden": ["vulnerabilities"] }, "next": "resolve" },
+            { "id": "p4_small_step", "text": "enc.boss.p4.c.small_step", "resistance": 1,
+              "effects": { "qualities": { "faith": 3, "endurance": 4 }, "spiritualStrength": 8, "vulnerabilities": { "spiritual_apathy": -15 }, "flags": { "chose_next_step": true } }, "next": "resolve" },
+            { "id": "p4_tomorrow", "text": "enc.boss.p4.c.tomorrow", "resistance": 0,
+              "effects": { "vulnerabilities": { "spiritual_apathy": 6 }, "hidden": ["vulnerabilities"] }, "next": "resolve" }
+          ]
+        },
+
+        {
+          "id": "resolve", "speaker": "narrator", "text": "enc.boss.resolve_low",
+          "variants": [
+            { "when": { "flagRanges": { "resist_score": { "min": 3 } } }, "text": "enc.boss.resolve_high" },
+            { "when": { "flagRanges": { "resist_score": { "min": 1 } } }, "text": "enc.boss.resolve_mid" }
+          ],
+          "next": "name_it"
+        },
+        {
+          "id": "name_it", "speaker": "narrator", "text": "enc.boss.name_prompt",
+          "choices": [
+            { "id": "id_combo", "text": "enc.boss.c.id_combo", "identifyMethod": "discouragement",
+              "effects": { "discoverMethods": ["deception", "isolation", "spiritual_apathy"], "qualities": { "wisdom": 4 } }, "next": "close" },
+            { "id": "id_single", "text": "enc.boss.c.id_single", "identifyMethod": "doubt", "next": "close" }
+          ]
+        },
+        {
+          "id": "close", "speaker": "narrator", "text": "enc.boss.close",
+          "effects": { "spiritualStrength": 5, "flags": { "faced_the_accuser": true } },
+          "end": true
+        }
+      ],
+      "onComplete": { "achievements": ["ach_first_chapter"] }
+    },
+
+    {
+      "id": "ENC_CRISIS",
+      "titleKey": "enc.crisis.title",
+      "location": "any",
+      "chapter": "chapter_1",
+      "trigger": "story",
+      "primaryMethod": "spiritual_apathy",
+      "secondaryMethods": ["doubt", "isolation"],
+      "repeatable": true,
+      "entry": "start",
+      "nodes": [
+        { "id": "start", "speaker": "narrator", "text": "enc.crisis.start", "visualTheme": "empty", "next": "voice" },
+        {
+          "id": "voice", "speaker": "inner_voice", "text": "enc.crisis.voice", "visualTheme": "empty",
+          "choices": [
+            { "id": "pray", "text": "enc.crisis.c.pray",
+              "effects": { "spiritualStrength": 25, "qualities": { "faith": 4, "humility": 3 }, "vulnerabilities": { "doubt": -12, "spiritual_apathy": -12 }, "flags": { "prayed_today": true } }, "next": "recover" },
+            { "id": "friend", "text": "enc.crisis.c.friend",
+              "effects": { "spiritualStrength": 22, "qualities": { "love": 3, "courage": 3 }, "relationships": { "sara": 5 }, "vulnerabilities": { "isolation": -20 }, "flags": { "talked_to_sara": true } }, "next": "recover" },
+            { "id": "rest", "text": "enc.crisis.c.rest",
+              "effects": { "spiritualStrength": 12, "qualities": { "endurance": 2 }, "advanceTime": 1 }, "next": "recover" }
+          ]
+        },
+        { "id": "recover", "speaker": "narrator", "text": "enc.crisis.recover", "effects": { "discoverMethods": ["spiritual_apathy"] }, "end": true }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "encounters": [
+    {
+      "id": "ENC_INVITATION",
+      "titleKey": "enc.invitation.title",
+      "location": "street",
+      "chapter": "chapter_1",
+      "primaryMethod": "bad_associations",
+      "secondaryMethods": ["peer_pressure", "entertainment_excess"],
+      "trigger": "interact",
+      "priority": 10,
+      "entry": "greet",
+      "nodes": [
+        { "id": "greet", "speaker": "daniel", "portrait": "daniel", "text": "enc.invitation.greet", "next": "offer" },
+        {
+          "id": "offer", "speaker": "daniel", "portrait": "daniel", "text": "enc.invitation.offer",
+          "choices": [
+            { "id": "go", "text": "enc.invitation.c.go",
+              "effects": { "relationships": { "daniel": 8 }, "vulnerabilities": { "bad_associations": 12, "peer_pressure": 10 }, "flags": { "went_with_group": true }, "startChain": "CHAIN_DRIFT", "hidden": ["vulnerabilities"] },
+              "next": "go_out" },
+            { "id": "ask", "text": "enc.invitation.c.ask",
+              "effects": { "qualities": { "wisdom": 3 }, "flags": { "asked_what_was_planned": true } },
+              "next": "detail" },
+            { "id": "decline", "text": "enc.invitation.c.decline",
+              "effects": { "qualities": { "courage": 3, "loyalty": 2 }, "relationships": { "daniel": -3 }, "vulnerabilities": { "bad_associations": -5 }, "flags": { "avoided_bad_association": true } },
+              "next": "decline_out" },
+            { "id": "suggest", "text": "enc.invitation.c.suggest",
+              "requiresVisible": { "relationships": { "daniel": { "min": 15 } } },
+              "lockedHint": "enc.invitation.locked.suggest",
+              "effects": { "qualities": { "love": 3, "courage": 2 }, "relationships": { "daniel": 6 }, "flags": { "suggested_alternative": true }, "unlockEncounters": ["ENC_DANIEL_LATER"] },
+              "next": "suggest_out" }
+          ]
+        },
+        {
+          "id": "detail", "speaker": "daniel", "portrait": "daniel", "text": "enc.invitation.detail",
+          "choices": [
+            { "id": "go_anyway", "text": "enc.invitation.c.go_anyway",
+              "effects": { "relationships": { "daniel": 6 }, "vulnerabilities": { "bad_associations": 10, "peer_pressure": 8 }, "flags": { "went_with_group": true }, "startChain": "CHAIN_DRIFT", "hidden": ["vulnerabilities"] },
+              "next": "go_out" },
+            { "id": "decline2", "text": "enc.invitation.c.decline",
+              "effects": { "qualities": { "courage": 4, "wisdom": 2, "loyalty": 2 }, "relationships": { "daniel": -2 }, "vulnerabilities": { "bad_associations": -8 }, "flags": { "avoided_bad_association": true } },
+              "next": "decline_out" },
+            { "id": "suggest2", "text": "enc.invitation.c.suggest",
+              "effects": { "qualities": { "love": 3, "courage": 3 }, "relationships": { "daniel": 6 }, "flags": { "suggested_alternative": true }, "unlockEncounters": ["ENC_DANIEL_LATER"] },
+              "next": "suggest_out" }
+          ]
+        },
+        { "id": "go_out", "speaker": "narrator", "text": "enc.invitation.go_out", "next": "recognize" },
+        { "id": "decline_out", "speaker": "daniel", "portrait": "daniel", "text": "enc.invitation.decline_out", "next": "recognize" },
+        { "id": "suggest_out", "speaker": "daniel", "portrait": "daniel", "text": "enc.invitation.suggest_out", "next": "recognize" },
+        {
+          "id": "recognize", "speaker": "narrator", "text": "enc.recognize.prompt",
+          "choices": [
+            { "id": "id_bad", "text": "method.bad_associations.name", "identifyMethod": "bad_associations", "next": "close" },
+            { "id": "id_disc", "text": "method.discouragement.name", "identifyMethod": "discouragement", "next": "close" },
+            { "id": "id_dec", "text": "method.deception.name", "identifyMethod": "deception", "next": "close" }
+          ]
+        },
+        { "id": "close", "speaker": "narrator", "text": "enc.invitation.close", "end": true }
+      ]
+    },
+
+    {
+      "id": "ENC_CLAIM",
+      "titleKey": "enc.claim.title",
+      "location": "street",
+      "chapter": "chapter_1",
+      "primaryMethod": "deception",
+      "secondaryMethods": ["misinformation"],
+      "trigger": "interact",
+      "entry": "screen",
+      "nodes": [
+        {
+          "id": "screen", "speaker": "narrator", "text": "enc.claim.easy", "visualTheme": "distorted",
+          "variants": [
+            { "when": { "qualities": { "wisdom": { "min": 55 } } }, "text": "enc.claim.hard" },
+            { "when": { "qualities": { "wisdom": { "min": 40 } } }, "text": "enc.claim.medium" }
+          ],
+          "next": "react"
+        },
+        {
+          "id": "react", "speaker": "inner_voice", "text": "enc.claim.react",
+          "choices": [
+            { "id": "share", "text": "enc.claim.c.share",
+              "effects": { "vulnerabilities": { "deception": 12, "misinformation": 10 }, "qualities": { "wisdom": -2 }, "flags": { "spread_claim": true }, "hidden": ["vulnerabilities"] },
+              "next": "share_out" },
+            { "id": "believe", "text": "enc.claim.c.believe",
+              "effects": { "vulnerabilities": { "deception": 8, "doubt": 6 }, "hidden": ["vulnerabilities"] },
+              "next": "believe_out" },
+            { "id": "check", "text": "enc.claim.c.check",
+              "requiresVisible": { "qualities": { "wisdom": { "min": 40 } } },
+              "lockedHint": "enc.claim.locked.check",
+              "effects": { "qualities": { "wisdom": 4 }, "vulnerabilities": { "deception": -8 }, "flags": { "checked_source": true }, "discoverMethods": ["deception"] },
+              "next": "check_out" },
+            { "id": "ask_elias", "text": "enc.claim.c.ask_elias",
+              "effects": { "qualities": { "humility": 2, "wisdom": 2 }, "flags": { "wants_to_ask_elias": true }, "unlockEncounters": ["ENC_ELIAS"] },
+              "next": "ask_out" },
+            { "id": "dismiss", "text": "enc.claim.c.dismiss",
+              "effects": { "vulnerabilities": { "doubt": 10 }, "qualities": { "faith": -2 }, "hidden": ["vulnerabilities"] },
+              "next": "dismiss_out" }
+          ]
+        },
+        { "id": "share_out", "speaker": "narrator", "text": "enc.claim.share_out", "next": "recognize" },
+        { "id": "believe_out", "speaker": "narrator", "text": "enc.claim.believe_out", "next": "recognize" },
+        { "id": "check_out", "speaker": "narrator", "text": "enc.claim.check_out", "effects": { "unlockScriptures": ["SCR_002"] }, "next": "recognize" },
+        { "id": "ask_out", "speaker": "narrator", "text": "enc.claim.ask_out", "next": "recognize" },
+        { "id": "dismiss_out", "speaker": "narrator", "text": "enc.claim.dismiss_out", "next": "recognize" },
+        {
+          "id": "recognize", "speaker": "narrator", "text": "enc.recognize.prompt",
+          "choices": [
+            { "id": "id_dec", "text": "method.deception.name", "identifyMethod": "deception", "next": "close" },
+            { "id": "id_bad", "text": "method.bad_associations.name", "identifyMethod": "bad_associations", "next": "close" },
+            { "id": "id_apathy", "text": "method.spiritual_apathy.name", "identifyMethod": "spiritual_apathy", "next": "close" }
+          ]
+        },
+        { "id": "close", "speaker": "narrator", "text": "enc.claim.close", "end": true }
+      ]
+    },
+
+    {
+      "id": "ENC_RESULT",
+      "titleKey": "enc.result.title",
+      "location": "school",
+      "chapter": "chapter_1",
+      "primaryMethod": "discouragement",
+      "secondaryMethods": ["guilt"],
+      "trigger": "interact",
+      "requires": { "encountersCompleted": ["ENC_INVITATION"] },
+      "entry": "board",
+      "nodes": [
+        {
+          "id": "board", "speaker": "narrator", "text": "enc.result.board", "visualTheme": "muted",
+          "variants": [
+            { "when": { "flags": { "went_with_group": true } }, "text": "enc.result.board_after_gathering" }
+          ],
+          "next": "voice"
+        },
+        { "id": "voice", "speaker": "inner_voice", "text": "enc.result.voice", "visualTheme": "muted", "next": "respond" },
+        {
+          "id": "respond", "speaker": "narrator", "text": "enc.result.respond",
+          "choices": [
+            { "id": "give_up", "text": "enc.result.c.give_up", "resistance": -1,
+              "effects": { "qualities": { "faith": -4 }, "spiritualStrength": -10, "vulnerabilities": { "discouragement": 15, "isolation": 10 }, "flags": { "gave_in_to_discouragement": true }, "hidden": ["vulnerabilities"] },
+              "next": "give_up_out" },
+            { "id": "ignore", "text": "enc.result.c.ignore", "resistance": 0,
+              "effects": { "vulnerabilities": { "discouragement": 8 }, "hidden": ["vulnerabilities"] },
+              "next": "ignore_out" },
+            { "id": "scripture", "text": "enc.result.c.scripture", "resistance": 1,
+              "useScripture": { "methods": ["discouragement"], "topics": ["comfort", "endurance", "strength"] },
+              "next": "scripture_out" },
+            { "id": "pray", "text": "enc.result.c.pray", "resistance": 1,
+              "effects": { "qualities": { "faith": 3, "endurance": 2 }, "spiritualStrength": 8, "vulnerabilities": { "discouragement": -10 }, "flags": { "prayed_today": true, "chain_broken_by_prayer": true }, "breakChain": "CHAIN_DRIFT" },
+              "next": "pray_out" },
+            { "id": "friend", "text": "enc.result.c.friend", "resistance": 1,
+              "requiresVisible": { "any": [ { "relationships": { "sara": { "min": 20 } } }, { "companion": "sara" } ] },
+              "lockedHint": "enc.result.locked.friend",
+              "effects": { "qualities": { "love": 2, "courage": 2 }, "spiritualStrength": 6, "relationships": { "sara": 5 }, "vulnerabilities": { "isolation": -15, "discouragement": -8 }, "flags": { "talked_to_sara": true, "chain_broken_by_friend": true }, "breakChain": "CHAIN_DRIFT" },
+              "next": "friend_out" }
+          ]
+        },
+        { "id": "give_up_out", "speaker": "narrator", "text": "enc.result.give_up_out", "visualTheme": "muted", "next": "recognize" },
+        { "id": "ignore_out", "speaker": "narrator", "text": "enc.result.ignore_out", "next": "recognize" },
+        {
+          "id": "scripture_out", "speaker": "narrator", "text": "enc.result.scripture_miss",
+          "variants": [ { "when": { "flags": { "scripture_fit": true } }, "text": "enc.result.scripture_out" } ],
+          "effects": { "qualities": { "faith": 3, "endurance": 2 }, "spiritualStrength": 7, "vulnerabilities": { "discouragement": -12 } },
+          "next": "recognize"
+        },
+        { "id": "pray_out", "speaker": "narrator", "text": "enc.result.pray_out", "next": "recognize" },
+        { "id": "friend_out", "speaker": "sara", "portrait": "sara", "text": "enc.result.friend_out", "next": "recognize" },
+        {
+          "id": "recognize", "speaker": "narrator", "text": "enc.recognize.prompt",
+          "choices": [
+            { "id": "id_disc", "text": "method.discouragement.name", "identifyMethod": "discouragement", "next": "close" },
+            { "id": "id_dec", "text": "method.deception.name", "identifyMethod": "deception", "next": "close" },
+            { "id": "id_iso", "text": "method.isolation.name", "identifyMethod": "isolation", "next": "close" }
+          ]
+        },
+        { "id": "close", "speaker": "narrator", "text": "enc.result.close", "effects": { "unlockEncounters": ["BOSS_ACCUSER"] }, "end": true }
+      ]
+    },
+
+    {
+      "id": "ENC_RIDICULE",
+      "titleKey": "enc.ridicule.title",
+      "location": "school",
+      "chapter": "chapter_1",
+      "primaryMethod": "ridicule",
+      "secondaryMethods": ["peer_pressure"],
+      "trigger": "interact",
+      "requires": { "encountersCompleted": ["ENC_RESULT"] },
+      "entry": "start",
+      "nodes": [
+        { "id": "start", "speaker": "narrator", "text": "enc.ridicule.start", "visualTheme": "tense", "next": "line" },
+        {
+          "id": "line", "speaker": "narrator", "text": "enc.ridicule.line",
+          "choices": [
+            { "id": "hide", "text": "enc.ridicule.c.hide",
+              "effects": { "qualities": { "courage": -3 }, "vulnerabilities": { "shame": 10, "isolation": 8 }, "hidden": ["vulnerabilities"] }, "next": "hide_out" },
+            { "id": "snap", "text": "enc.ridicule.c.snap",
+              "effects": { "qualities": { "love": -2, "self_control": -2 }, "relationships": { "daniel": -4 } }, "next": "snap_out" },
+            { "id": "calm", "text": "enc.ridicule.c.calm",
+              "effects": { "qualities": { "courage": 4, "humility": 2, "self_control": 2 }, "vulnerabilities": { "shame": -10, "ridicule": -8 }, "flags": { "stood_calm": true } }, "next": "calm_out" }
+          ]
+        },
+        { "id": "hide_out", "speaker": "narrator", "text": "enc.ridicule.hide_out", "next": "close" },
+        { "id": "snap_out", "speaker": "narrator", "text": "enc.ridicule.snap_out", "next": "close" },
+        { "id": "calm_out", "speaker": "narrator", "text": "enc.ridicule.calm_out", "effects": { "discoverMethods": ["ridicule"] }, "next": "close" },
+        { "id": "close", "speaker": "narrator", "text": "enc.ridicule.close", "end": true }
+      ]
+    }
+  ]
+}

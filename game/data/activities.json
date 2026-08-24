@@ -1,0 +1,75 @@
+{
+  "$comment": "Spiritual activities. Effects are ordinary Effects objects — the same shape choices use.",
+  "activities": [
+    {
+      "id": "bible_reading", "nameKey": "activity.bible_reading.name", "descriptionKey": "activity.bible_reading.desc",
+      "reflectionKey": "activity.bible_reading.reflection", "icon": "book", "timeCost": 1, "cooldown": 1,
+      "effects": {
+        "qualities": { "wisdom": 4, "faith": 3 },
+        "spiritualStrength": 5,
+        "vulnerabilities": { "deception": -6, "spiritual_apathy": -8 },
+        "discoverScriptureFrom": { "count": 1 },
+        "flags": { "studied_scripture": true },
+        "completeActivity": "bible_reading"
+      }
+    },
+    {
+      "id": "prayer", "nameKey": "activity.prayer.name", "descriptionKey": "activity.prayer.desc",
+      "reflectionKey": "activity.prayer.reflection", "icon": "hands", "timeCost": 0, "cooldown": 1,
+      "effects": {
+        "qualities": { "faith": 3, "endurance": 3 },
+        "spiritualStrength": 10,
+        "vulnerabilities": { "discouragement": -8, "isolation": -5, "doubt": -5 },
+        "flags": { "prayed_today": true },
+        "completeActivity": "prayer"
+      }
+    },
+    {
+      "id": "christian_association", "nameKey": "activity.christian_association.name", "descriptionKey": "activity.christian_association.desc",
+      "reflectionKey": "activity.christian_association.reflection", "icon": "people", "timeCost": 1, "cooldown": 2,
+      "effects": {
+        "qualities": { "love": 4, "courage": 4, "faith": 2 },
+        "spiritualStrength": 8,
+        "vulnerabilities": { "isolation": -20, "bad_associations": -10, "discouragement": -8 },
+        "discoverScriptureFrom": { "count": 1 },
+        "flags": { "attended_meeting": true },
+        "completeActivity": "christian_association"
+      }
+    },
+    {
+      "id": "ministry", "nameKey": "activity.ministry.name", "descriptionKey": "activity.ministry.desc",
+      "reflectionKey": "activity.ministry.reflection", "icon": "path", "timeCost": 1, "cooldown": 2,
+      "requires": { "qualities": { "courage": { "min": 35 } } },
+      "effects": {
+        "qualities": { "courage": 5, "faith": 3, "love": 3 },
+        "spiritualStrength": 6,
+        "vulnerabilities": { "fear": -10, "shame": -8, "spiritual_apathy": -8 },
+        "flags": { "shared_faith": true },
+        "completeActivity": "ministry"
+      }
+    },
+    {
+      "id": "family_worship", "nameKey": "activity.family_worship.name", "descriptionKey": "activity.family_worship.desc",
+      "reflectionKey": "activity.family_worship.reflection", "icon": "home", "timeCost": 1, "cooldown": 2,
+      "effects": {
+        "qualities": { "faith": 3, "wisdom": 3, "love": 2 },
+        "spiritualStrength": 6,
+        "relationships": { "family": 5 },
+        "vulnerabilities": { "family_opposition": -8, "spiritual_apathy": -6 },
+        "discoverScriptureFrom": { "count": 1 },
+        "completeActivity": "family_worship"
+      }
+    },
+    {
+      "id": "helping_someone", "nameKey": "activity.helping_someone.name", "descriptionKey": "activity.helping_someone.desc",
+      "reflectionKey": "activity.helping_someone.reflection", "icon": "hand", "timeCost": 1,
+      "effects": {
+        "qualities": { "love": 5, "humility": 4 },
+        "spiritualStrength": 5,
+        "vulnerabilities": { "self_pity": -10, "isolation": -10 },
+        "flags": { "helped_someone": true },
+        "completeActivity": "helping_someone"
+      }
+    }
+  ]
+}
