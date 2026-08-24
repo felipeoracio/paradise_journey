@@ -24,9 +24,15 @@ Settings at any time.
 npm install
 npm run dev        # http://localhost:5173  — open on a phone on the same network
 npm run build      # production bundle in dist/ (offline-capable)
-npm run preview    # serve the build
-npm test           # 45 headless tests: content, systems, full playthrough
+npm run preview      # serve the build
+npm test             # 45 headless tests: content, systems, full playthrough
+npm run build:single # one self-contained HTML file in dist/ — runs offline, no server
 ```
+
+`npm run build:single` produces `dist/paradise-journey.html`: the whole game in
+one file with nothing external to fetch. Open it directly from a phone or a USB
+stick, or drop it on any static host. Add `--fragment` to emit body content only,
+for hosts that supply their own document skeleton.
 
 Useful URLs:
 

@@ -18,7 +18,8 @@
     "matrix": "node tools/method-matrix.mjs",
     "new:encounter": "node tools/new-encounter.mjs",
     "smoke": "node tools/smoke.mjs",
-    "flow": "node tools/flow.mjs"
+    "flow": "node tools/flow.mjs",
+    "build:single": "npm run build && node tools/build-single-file.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.3.0",
